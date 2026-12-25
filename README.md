@@ -6,7 +6,7 @@ beyond.
 
 | 5K | Marathon |
 |---|---|
-| ![Run Insights during a 5K, with a predicted finish of 25:33](preview.png) | ![Run Insights during a marathon, with a predicted finish of 3:46:51](preview-marathon.png) |
+| ![Run Insights during a 5K, with a predicted finish of 25:33](preview-5k.png) | ![Run Insights during a marathon, with a predicted finish of 3:46:51](preview-marathon.png) |
 
 - [What you see](#what-you-see)
 - [Install](#install)
