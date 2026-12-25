@@ -1,6 +1,6 @@
 # Run Insights
 
-A free Garmin data field for runners. It puts your pace, distance, time, heart rate, cadence and
+A Garmin data field for runners, free for noncommercial use. It puts your pace, distance, time, heart rate, cadence and
 **predicted finish time** on one screen, for any race from 5K to a 100 km ultra and beyond.
 
 ![Run Insights on a round Garmin watch](preview.png)
@@ -13,6 +13,7 @@ A free Garmin data field for runners. It puts your pace, distance, time, heart r
 - [Supported watches](#supported-watches)
 - [Troubleshooting](#troubleshooting)
 - [For developers](#for-developers)
+- [License](#license)
 
 ## What you see
 
@@ -199,7 +200,22 @@ Some files still use the app's original name, Race Pace.
 
 ## License
 
-[GNU General Public License v3.0](LICENSE). The Saira Extra Condensed and Rajdhani fonts are under
-the SIL Open Font License; see `tools/fonts`.
+Run Insights is under the [PolyForm Noncommercial License 1.0.0](LICENSE), also available at
+<https://polyformproject.org/licenses/noncommercial/1.0.0>.
+
+- **You can** use, change and share it for any noncommercial purpose, such as your own running, hobby
+  projects, study or research. Charities, schools and public organizations can use it too.
+- **You can't** use it commercially, such as by selling it or including it in a paid product, without
+  separate permission.
+- **If you share it,** include the license or a link to it, along with this notice:
+
+```
+Required Notice: Copyright 2026 jillolsenUK (https://github.com/jillolsenUK/RunInsights)
+```
+
+This is a summary. The license itself is what applies.
+
+The Saira Extra Condensed and Rajdhani fonts aren't covered by this license. They're under the SIL
+Open Font License; see `tools/fonts`.
 
 Run Insights isn't made or endorsed by Garmin.
