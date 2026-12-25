@@ -1,9 +1,12 @@
 # Run Insights
 
-A Garmin data field for runners, free for noncommercial use. It puts your pace, distance, time, heart rate, cadence and
-**predicted finish time** on one screen, for any race from 5K to a 100 km ultra and beyond.
+A Garmin data field for runners, free for noncommercial use. It puts your pace, distance, time, heart
+rate, cadence and **predicted finish time** on one screen, for any race from 5K to a 100 km ultra and
+beyond.
 
-![Run Insights on a round Garmin watch](preview.png)
+| 5K | Marathon |
+|---|---|
+| ![Run Insights during a 5K, with a predicted finish of 25:33](preview.png) | ![Run Insights during a marathon, with a predicted finish of 3:46:51](preview-marathon.png) |
 
 - [What you see](#what-you-see)
 - [Install](#install)
@@ -194,7 +197,7 @@ simulator.
 | `resources/` | Text, settings and the default icon |
 | `resources-round-*/` | Fonts for each screen size |
 | `resources-fenix847mm/` | 65x65 icon for the Fenix 8 AMOLED 47mm and 51mm |
-| `tools/make_fonts.py` | Rebuilds the fonts and icons (needs Python 3 and Pillow) |
+| `tools/MakeFonts.java` | Rebuilds the fonts and icons: run `java tools/MakeFonts.java` from the project folder |
 
 Some files still use the app's original name, Race Pace.
 
@@ -215,7 +218,7 @@ Required Notice: Copyright 2026 jillolsenUK (https://github.com/jillolsenUK/RunI
 
 This is a summary. The license itself is what applies.
 
-The Saira Extra Condensed and Rajdhani fonts aren't covered by this license. They're under the SIL
-Open Font License; see `tools/fonts`.
+The Barlow fonts aren't covered by this license. They're under the SIL Open Font License; see
+`tools/fonts`.
 
 Run Insights isn't made or endorsed by Garmin.

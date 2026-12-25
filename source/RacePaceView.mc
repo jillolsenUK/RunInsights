@@ -123,7 +123,7 @@ class RacePaceView extends WatchUi.DataField {
         drawMetric(dc, _slots[Slots.TOP_LEFT], 0.305, 0.545, 0.630, 0.33, [_large, _medium] as Array<FontType>);
         drawMetric(dc, _slots[Slots.TOP_RIGHT], 0.670, 0.545, 0.630, 0.33, [_medium] as Array<FontType>);
         drawMetric(dc, _slots[Slots.BOTTOM_LEFT], 0.330, 0.727, 0.802, 0.30, [_medium] as Array<FontType>);
-        drawMetric(dc, Metric.FINISH, 0.645, 0.727, 0.802, 0.30, [_medium] as Array<FontType>);
+        drawMetric(dc, Metric.FINISH, 0.645, 0.727, 0.802, 0.33, [_medium] as Array<FontType>);
 
         var line = _slots[Slots.BOTTOM_LINE];
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
