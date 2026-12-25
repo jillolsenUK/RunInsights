@@ -1,0 +1,8 @@
+<fonts>
+    <font id="Huge" filename="Huge.fnt" antialias="true"/>
+    <font id="Big" filename="Big.fnt" antialias="true"/>
+    <font id="Large" filename="Large.fnt" antialias="true"/>
+    <font id="Medium" filename="Medium.fnt" antialias="true"/>
+    <font id="Clock" filename="Clock.fnt" antialias="true"/>
+    <font id="Label" filename="Label.fnt" antialias="true"/>
+</fonts>

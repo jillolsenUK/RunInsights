@@ -1,0 +1,20 @@
+<strings>
+    <string id="AppName">Run Insights</string>
+    <string id="RaceTitle">Race distance</string>
+    <string id="CustomTitle">Custom distance (km)</string>
+    <string id="UpdateTitle">Estimate update</string>
+    <string id="Update1">Every second</string>
+    <string id="Update5">Every 5 sec</string>
+    <string id="Update10">Every 10 sec</string>
+    <string id="Update15">Every 15 sec</string>
+    <string id="Update30">Every 30 sec</string>
+    <string id="Update60">Every 60 sec</string>
+    <string id="Race0">5 km</string>
+    <string id="Race1">10 km</string>
+    <string id="Race2">15 km</string>
+    <string id="Race3">10 miles</string>
+    <string id="Race4">Half marathon</string>
+    <string id="Race5">Marathon</string>
+    <string id="Race6">50 km</string>
+    <string id="Race7">Custom</string>
+</strings>

@@ -1,0 +1,17 @@
+info face="Clock" size=30 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=2,2 outline=0
+common lineHeight=30 base=28 scaleW=259 scaleH=30 pages=1 packed=0
+page id=0 file="Clock.png"
+chars count=13
+char id=48 x=0 y=0 width=22 height=30 xoffset=0 yoffset=0 xadvance=22 page=0 chnl=15
+char id=49 x=24 y=0 width=14 height=30 xoffset=0 yoffset=0 xadvance=14 page=0 chnl=15
+char id=50 x=40 y=0 width=20 height=30 xoffset=0 yoffset=0 xadvance=20 page=0 chnl=15
+char id=51 x=62 y=0 width=21 height=30 xoffset=0 yoffset=0 xadvance=21 page=0 chnl=15
+char id=52 x=85 y=0 width=22 height=30 xoffset=0 yoffset=0 xadvance=22 page=0 chnl=15
+char id=53 x=109 y=0 width=21 height=30 xoffset=0 yoffset=0 xadvance=21 page=0 chnl=15
+char id=54 x=132 y=0 width=22 height=30 xoffset=0 yoffset=0 xadvance=22 page=0 chnl=15
+char id=55 x=156 y=0 width=18 height=30 xoffset=0 yoffset=0 xadvance=18 page=0 chnl=15
+char id=56 x=176 y=0 width=22 height=30 xoffset=0 yoffset=0 xadvance=22 page=0 chnl=15
+char id=57 x=200 y=0 width=22 height=30 xoffset=0 yoffset=0 xadvance=22 page=0 chnl=15
+char id=58 x=224 y=0 width=8 height=30 xoffset=0 yoffset=0 xadvance=8 page=0 chnl=15
+char id=46 x=234 y=0 width=8 height=30 xoffset=0 yoffset=0 xadvance=8 page=0 chnl=15
+char id=45 x=244 y=0 width=13 height=30 xoffset=0 yoffset=0 xadvance=13 page=0 chnl=15

@@ -1,0 +1,40 @@
+<resources>
+    <properties>
+        <property id="raceIndex" type="number">4</property>
+        <property id="customKm" type="float">0.0</property>
+        <property id="estimateSeconds" type="number">15</property>
+        <!-- What each place on the screen shows: ids from source/Metric.mc -->
+        <property id="slot0" type="number">0</property>
+        <property id="slot1" type="number">4</property>
+        <property id="slot2" type="number">6</property>
+        <property id="slot3" type="number">1</property>
+        <property id="slot4" type="number">10</property>
+    </properties>
+    <settings>
+        <setting propertyKey="@Properties.raceIndex" title="@Strings.RaceTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Race0</listEntry>
+                <listEntry value="1">@Strings.Race1</listEntry>
+                <listEntry value="2">@Strings.Race2</listEntry>
+                <listEntry value="3">@Strings.Race3</listEntry>
+                <listEntry value="4">@Strings.Race4</listEntry>
+                <listEntry value="5">@Strings.Race5</listEntry>
+                <listEntry value="6">@Strings.Race6</listEntry>
+                <listEntry value="7">@Strings.Race7</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.customKm" title="@Strings.CustomTitle">
+            <settingConfig type="numeric" min="0" max="999.99"/>
+        </setting>
+        <setting propertyKey="@Properties.estimateSeconds" title="@Strings.UpdateTitle">
+            <settingConfig type="list">
+                <listEntry value="1">@Strings.Update1</listEntry>
+                <listEntry value="5">@Strings.Update5</listEntry>
+                <listEntry value="10">@Strings.Update10</listEntry>
+                <listEntry value="15">@Strings.Update15</listEntry>
+                <listEntry value="30">@Strings.Update30</listEntry>
+                <listEntry value="60">@Strings.Update60</listEntry>
+            </settingConfig>
+        </setting>
+    </settings>
+</resources>

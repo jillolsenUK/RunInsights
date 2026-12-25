@@ -1,0 +1,17 @@
+info face="Huge" size=105 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=2,2 outline=0
+common lineHeight=105 base=103 scaleW=678 scaleH=105 pages=1 packed=0
+page id=0 file="Huge.png"
+chars count=13
+char id=48 x=0 y=0 width=59 height=105 xoffset=0 yoffset=0 xadvance=59 page=0 chnl=15
+char id=49 x=61 y=0 width=39 height=105 xoffset=0 yoffset=0 xadvance=39 page=0 chnl=15
+char id=50 x=102 y=0 width=56 height=105 xoffset=0 yoffset=0 xadvance=56 page=0 chnl=15
+char id=51 x=160 y=0 width=53 height=105 xoffset=0 yoffset=0 xadvance=53 page=0 chnl=15
+char id=52 x=215 y=0 width=58 height=105 xoffset=0 yoffset=0 xadvance=58 page=0 chnl=15
+char id=53 x=275 y=0 width=56 height=105 xoffset=0 yoffset=0 xadvance=56 page=0 chnl=15
+char id=54 x=333 y=0 width=58 height=105 xoffset=0 yoffset=0 xadvance=58 page=0 chnl=15
+char id=55 x=393 y=0 width=52 height=105 xoffset=0 yoffset=0 xadvance=52 page=0 chnl=15
+char id=56 x=447 y=0 width=59 height=105 xoffset=0 yoffset=0 xadvance=59 page=0 chnl=15
+char id=57 x=508 y=0 width=58 height=105 xoffset=0 yoffset=0 xadvance=58 page=0 chnl=15
+char id=58 x=568 y=0 width=32 height=105 xoffset=0 yoffset=0 xadvance=32 page=0 chnl=15
+char id=46 x=602 y=0 width=32 height=105 xoffset=0 yoffset=0 xadvance=32 page=0 chnl=15
+char id=45 x=636 y=0 width=40 height=105 xoffset=0 yoffset=0 xadvance=40 page=0 chnl=15

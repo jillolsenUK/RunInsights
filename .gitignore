@@ -1,0 +1,8 @@
+bin/
+developer_key*
+*.der
+*.pem
+*.prg
+*.iq
+*.fit
+.vscode/

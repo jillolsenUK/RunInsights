@@ -1,0 +1,267 @@
+import Toybox.Activity;
+import Toybox.Graphics;
+import Toybox.Lang;
+import Toybox.Math;
+import Toybox.System;
+import Toybox.WatchUi;
+
+class RacePaceView extends WatchUi.DataField {
+    private const CENTER = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
+    // Cadence gauge: ends of the scale and Garmin's zone limits in between.
+    private const CADENCE = [133, 153, 164, 174, 184, 204] as Array<Number>;
+
+    private var _reader as MetricReader;
+    private var _slots as Array<Number> = [] as Array<Number>;
+
+    private var _huge as FontType = Graphics.FONT_NUMBER_HOT;
+    private var _big as FontType = Graphics.FONT_NUMBER_HOT;
+    private var _large as FontType = Graphics.FONT_NUMBER_MILD;
+    private var _medium as FontType = Graphics.FONT_NUMBER_MILD;
+    private var _clock as FontType = Graphics.FONT_SMALL;
+    private var _label as FontType = Graphics.FONT_XTINY;
+
+    // Zone colours, lowest zone first. MIP screens only have 64 colours.
+    private var _hrBright as Array<Number>;
+    private var _hrMuted as Array<Number>;
+    private var _cadBright as Array<Number>;
+    private var _cadMuted as Array<Number>;
+    private var _unlit as Number;
+    private var _bar as Number;
+
+    function initialize() {
+        DataField.initialize();
+        _reader = new MetricReader();
+
+        var settings = System.getDeviceSettings();
+        var amoled = settings has :requiresBurnInProtection && settings.requiresBurnInProtection;
+        if (amoled) {
+            _hrBright = [0xB0B0B8, 0x1E90FF, 0x2FBF5B, 0xFF9A1A, 0xF0413A];
+            _hrMuted = [0x5A5A62, 0x165A9C, 0x1F7A3C, 0x9A5A12, 0x98282A];
+            _cadBright = [0xF0413A, 0xFF9A1A, 0x2FBF5B, 0x1E90FF, 0xA060F0];
+            _cadMuted = [0x98282A, 0x9A5A12, 0x1F6B35, 0x165A9C, 0x5E3A92];
+            _unlit = 0x33333B;
+            _bar = 0xF5A11E;
+        } else {
+            _hrBright = [0xFFFFFF, 0x00AAFF, 0x00FF55, 0xFFAA00, 0xFF0000];
+            _hrMuted = [0xAAAAAA, 0x0055AA, 0x00AA00, 0xAA5500, 0xAA0000];
+            _cadBright = [0xFF0000, 0xFFAA00, 0x00FF55, 0x00AAFF, 0xAA55FF];
+            _cadMuted = [0xAA0000, 0xAA5500, 0x00AA00, 0x0055AA, 0x5500AA];
+            _unlit = 0x555555;
+            _bar = 0xFFAA00;
+        }
+        loadSettings();
+    }
+
+    function loadSettings() as Void {
+        _reader.race = Races.selected();
+        _reader.model.setRace(Races.meters(_reader.race));
+        _reader.model.refreshEstimate();
+        _reader.model.everyMs = Updates.seconds() * 1000;
+        var slots = [] as Array<Number>;
+        for (var i = 0; i < Slots.COUNT; i++) {
+            slots.add(Slots.get(i));
+        }
+        _slots = slots;
+    }
+
+    function onLayout(dc as Dc) as Void {
+        _huge = WatchUi.loadResource(Rez.Fonts.Huge) as FontType;
+        _big = WatchUi.loadResource(Rez.Fonts.Big) as FontType;
+        _large = WatchUi.loadResource(Rez.Fonts.Large) as FontType;
+        _medium = WatchUi.loadResource(Rez.Fonts.Medium) as FontType;
+        _clock = WatchUi.loadResource(Rez.Fonts.Clock) as FontType;
+        _label = WatchUi.loadResource(Rez.Fonts.Label) as FontType;
+    }
+
+    function onShow() as Void {
+        _reader.loadProfile();
+        loadSettings();
+    }
+
+    function onTimerLap() as Void {
+        _reader.model.markLap();
+    }
+
+    function onWorkoutStepComplete() as Void {
+        _reader.model.markLap();
+    }
+
+    function onTimerReset() as Void {
+        _reader.reset();
+    }
+
+    // Called once a second, whether or not this screen is showing.
+    function compute(info as Activity.Info) as Void {
+        _reader.update(info);
+    }
+
+    function onUpdate(dc as Dc) as Void {
+        var screen = System.getDeviceSettings();
+        if (dc has :setAntiAlias) {
+            dc.setAntiAlias(true);
+        }
+        if (dc.getWidth() == screen.screenWidth && dc.getHeight() == screen.screenHeight) {
+            drawFull(dc);
+        } else {
+            drawSlot(dc);
+        }
+    }
+
+    // ---- Full screen ----
+
+    private function drawFull(dc as Dc) as Void {
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+        dc.clear();
+
+        text(dc, 0.50, 0.095, _clock, _reader.clockText());
+        drawMetric(dc, _slots[Slots.MAIN], 0.50, 0.314, 0.163, 0.47, [_huge, _big, _large, _medium] as Array<FontType>);
+
+        drawHeartRate(dc);
+        drawCadence(dc);
+        drawProgress(dc);
+
+        drawMetric(dc, _slots[Slots.TOP_LEFT], 0.305, 0.545, 0.630, 0.33, [_large, _medium] as Array<FontType>);
+        drawMetric(dc, _slots[Slots.TOP_RIGHT], 0.670, 0.545, 0.630, 0.33, [_medium] as Array<FontType>);
+        drawMetric(dc, _slots[Slots.BOTTOM_LEFT], 0.330, 0.727, 0.802, 0.30, [_medium] as Array<FontType>);
+        drawMetric(dc, Metric.FINISH, 0.645, 0.727, 0.802, 0.30, [_medium] as Array<FontType>);
+
+        var line = _slots[Slots.BOTTOM_LINE];
+        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+        text(dc, 0.500, 0.890, _label, _reader.lineText(line));
+    }
+
+    // Draws a metric's value in the first font that fits maxW, with its label. Positions are
+    // fractions of the screen.
+    private function drawMetric(dc as Dc, id as Number, x as Float, valueY as Float, labelY as Float,
+            maxW as Float, fonts as Array<FontType>) as Void {
+        var s = _reader.value(id);
+        var font = _clock;
+        for (var i = 0; i < fonts.size(); i++) {
+            if (dc.getTextWidthInPixels(s, fonts[i]) <= dc.getWidth() * maxW) {
+                font = fonts[i];
+                break;
+            }
+        }
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        text(dc, x, valueY, font, s);
+        if (labelY > valueY) {
+            dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+        }
+        text(dc, x, labelY, _label, _reader.label(id));
+    }
+
+    private function text(dc as Dc, x as Float, y as Float, font as FontType, s as String) as Void {
+        dc.drawText(dc.getWidth() * x, dc.getHeight() * y, font, s, CENTER);
+    }
+
+    private function drawProgress(dc as Dc) as Void {
+        var w = dc.getWidth();
+        var x = w * 0.25;
+        var y = dc.getHeight() * 0.453;
+        var len = w * 0.50;
+        var h = w * 0.018;
+        dc.setColor(_unlit, Graphics.COLOR_TRANSPARENT);
+        dc.fillRoundedRectangle(x, y, len, h, h / 2);
+        var done = len * _reader.model.progress();
+        if (done >= h) {
+            dc.setColor(_bar, Graphics.COLOR_TRANSPARENT);
+            dc.fillRoundedRectangle(x, y, done, h, h / 2);
+        }
+    }
+
+    private function drawHeartRate(dc as Dc) as Void {
+        // Position on the gauge, 0.0 to 5.0; the whole part is the zone index.
+        var info = _reader.info;
+        var hr = info != null ? info.currentHeartRate : null;
+        var pos = Metric.gaugePosition(hr, _reader.hrZones);
+        var zone = pos != null ? pos.toNumber() : -1;
+        if (zone > 4) {
+            zone = 4;
+        }
+        for (var i = 0; i < 5; i++) {
+            var color = i > zone ? _unlit : (i == zone ? _hrBright[i] : _hrMuted[i]);
+            drawSegment(dc, i, true, color);
+        }
+        if (pos != null) {
+            drawDot(dc, pos, true, Graphics.COLOR_WHITE);
+        }
+
+        dc.setColor(zone >= 0 ? _hrBright[zone] : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        text(dc, 0.178, 0.350, _medium, hr != null ? hr.format("%d") : "--");
+        text(dc, 0.178, 0.425, _label, zone >= 0 ? "Z" + (zone + 1).format("%d") : "HR");
+    }
+
+    private function drawCadence(dc as Dc) as Void {
+        var info = _reader.info;
+        var cadence = info != null ? info.currentCadence : null;
+        var pos = cadence != null && cadence > 0 ? Metric.gaugePosition(cadence, CADENCE) : null;
+        var zone = pos != null ? pos.toNumber() : -1;
+        if (zone > 4) {
+            zone = 4;
+        }
+        for (var i = 0; i < 5; i++) {
+            drawSegment(dc, i, false, i == zone ? _cadBright[i] : _cadMuted[i]);
+        }
+        if (pos != null) {
+            drawDot(dc, pos, false, Graphics.COLOR_WHITE);
+        }
+
+        dc.setColor(zone >= 0 ? _cadBright[zone] : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        text(dc, 0.822, 0.350, _medium, pos != null ? (cadence as Number).format("%d") : "--");
+        text(dc, 0.822, 0.425, _label, "SPM");
+    }
+
+    // Gauges run bottom to top, 24 degrees per segment, 120 degrees in all.
+    private function drawSegment(dc as Dc, i as Number, left as Boolean, color as Number) as Void {
+        var w = dc.getWidth();
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth((w * 0.040).toNumber());
+        if (left) {
+            dc.drawArc(w / 2, w / 2, w * 0.462, Graphics.ARC_CLOCKWISE, 239 - 24 * i, 217 - 24 * i);
+        } else {
+            dc.drawArc(w / 2, w / 2, w * 0.462, Graphics.ARC_COUNTER_CLOCKWISE,
+                (301 + 24 * i) % 360, (323 + 24 * i) % 360);
+        }
+        dc.setPenWidth(1);
+    }
+
+    private function drawDot(dc as Dc, pos as Float, left as Boolean, color as Number) as Void {
+        var w = dc.getWidth();
+        var a = Math.toRadians(-60.0 + 24.0 * pos);
+        var dx = w * 0.462 * Math.cos(a);
+        var x = w * 0.5 + (left ? -dx : dx);
+        var y = w * 0.5 - w * 0.462 * Math.sin(a);
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x, y, w * 0.029);
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x, y, w * 0.021);
+    }
+
+    // ---- Sharing a screen with other fields: just the predicted finish ----
+
+    private function drawSlot(dc as Dc) as Void {
+        var bg = getBackgroundColor();
+        var fg = bg == Graphics.COLOR_BLACK ? Graphics.COLOR_WHITE : Graphics.COLOR_BLACK;
+        dc.setColor(fg, bg);
+        dc.clear();
+
+        var w = dc.getWidth();
+        var h = dc.getHeight();
+        var s = _reader.value(Metric.FINISH);
+        var labelH = dc.getFontHeight(_label);
+        var fonts = [_huge, _big, _large, _medium] as Array<FontType>;
+        var font = _clock;
+        for (var i = 0; i < fonts.size(); i++) {
+            if (dc.getTextWidthInPixels(s, fonts[i]) <= w * 0.75
+                    && dc.getFontHeight(fonts[i]) + labelH * 2 <= h * 0.80) {
+                font = fonts[i];
+                break;
+            }
+        }
+        var valueH = dc.getFontHeight(font);
+        var top = (h - valueH - labelH * 1.5) / 2;
+        dc.setColor(fg, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(w / 2, top + labelH / 2, _label, _reader.finishLabel(), CENTER);
+        dc.drawText(w / 2, top + labelH * 1.5 + valueH / 2, font, s, CENTER);
+    }
+}

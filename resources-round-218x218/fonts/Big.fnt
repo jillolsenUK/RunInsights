@@ -1,0 +1,17 @@
+info face="Big" size=40 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=2,2 outline=0
+common lineHeight=40 base=38 scaleW=255 scaleH=40 pages=1 packed=0
+page id=0 file="Big.png"
+chars count=13
+char id=48 x=0 y=0 width=21 height=40 xoffset=0 yoffset=0 xadvance=21 page=0 chnl=15
+char id=49 x=23 y=0 width=14 height=40 xoffset=0 yoffset=0 xadvance=14 page=0 chnl=15
+char id=50 x=39 y=0 width=20 height=40 xoffset=0 yoffset=0 xadvance=20 page=0 chnl=15
+char id=51 x=61 y=0 width=19 height=40 xoffset=0 yoffset=0 xadvance=19 page=0 chnl=15
+char id=52 x=82 y=0 width=20 height=40 xoffset=0 yoffset=0 xadvance=20 page=0 chnl=15
+char id=53 x=104 y=0 width=20 height=40 xoffset=0 yoffset=0 xadvance=20 page=0 chnl=15
+char id=54 x=126 y=0 width=20 height=40 xoffset=0 yoffset=0 xadvance=20 page=0 chnl=15
+char id=55 x=148 y=0 width=18 height=40 xoffset=0 yoffset=0 xadvance=18 page=0 chnl=15
+char id=56 x=168 y=0 width=21 height=40 xoffset=0 yoffset=0 xadvance=21 page=0 chnl=15
+char id=57 x=191 y=0 width=20 height=40 xoffset=0 yoffset=0 xadvance=20 page=0 chnl=15
+char id=58 x=213 y=0 width=11 height=40 xoffset=0 yoffset=0 xadvance=11 page=0 chnl=15
+char id=46 x=226 y=0 width=11 height=40 xoffset=0 yoffset=0 xadvance=11 page=0 chnl=15
+char id=45 x=239 y=0 width=14 height=40 xoffset=0 yoffset=0 xadvance=14 page=0 chnl=15
