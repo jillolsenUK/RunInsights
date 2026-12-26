@@ -6,6 +6,7 @@ import Toybox.WatchUi;
 class SettingsMenu extends WatchUi.Menu2 {
     static const RACE = -1;
     static const UPDATES = -2;
+    static const COLORS = -3;
 
     function initialize() {
         Menu2.initialize({:title => Rez.Strings.AppName});
@@ -15,6 +16,7 @@ class SettingsMenu extends WatchUi.Menu2 {
         for (var i = 0; i < Slots.COUNT; i++) {
             addItem(new WatchUi.MenuItem(Slots.TITLES[i], names[Slots.get(i)], i, null));
         }
+        addItem(new WatchUi.MenuItem(Rez.Strings.ColorsTitle, null, COLORS, null));
     }
 }
 
@@ -29,6 +31,8 @@ class SettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
             WatchUi.pushView(new RaceMenu(), new RaceMenuDelegate(item), WatchUi.SLIDE_LEFT);
         } else if (id == SettingsMenu.UPDATES) {
             WatchUi.pushView(new UpdateMenu(), new UpdateMenuDelegate(item), WatchUi.SLIDE_LEFT);
+        } else if (id == SettingsMenu.COLORS) {
+            WatchUi.pushView(new ColorsMenu(), new ColorsMenuDelegate(), WatchUi.SLIDE_LEFT);
         } else {
             WatchUi.pushView(new MetricMenu(id), new MetricMenuDelegate(id, item), WatchUi.SLIDE_LEFT);
         }

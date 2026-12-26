@@ -9,6 +9,13 @@
         <property id="slot2" type="number">6</property>
         <property id="slot3" type="number">1</property>
         <property id="slot4" type="number">10</property>
+        <!-- Colour of each number: positions in source/Colors.mc -->
+        <property id="color0" type="number">0</property>
+        <property id="color1" type="number">0</property>
+        <property id="color2" type="number">0</property>
+        <property id="color3" type="number">0</property>
+        <property id="color4" type="number">0</property>
+        <property id="color5" type="number">0</property>
     </properties>
     <settings>
         <setting propertyKey="@Properties.raceIndex" title="@Strings.RaceTitle">

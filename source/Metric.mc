@@ -122,9 +122,8 @@ class MetricReader {
     }
 
     // Label and value on one line. The finish label is shortened: the full one does not fit.
-    function lineText(id as Number) as String {
-        var name = id == Metric.FINISH ? (model.finishMs != null ? "DONE" : "EST") : label(id);
-        return name + "  " + value(id);
+    function lineLabel(id as Number) as String {
+        return id == Metric.FINISH ? (model.finishMs != null ? "DONE" : "EST") : label(id);
     }
 
     function clockText() as String {
@@ -142,7 +141,7 @@ class MetricReader {
         var speed = _distUnitM == MILE ? "MPH" : "KPH";
         switch (id) {
             case Metric.PACE: return _paceUnitM == MILE ? "PACE MI" : "PACE KM";
-            case Metric.AVG_PACE: return "AVG";
+            case Metric.AVG_PACE: return "AVG PACE";
             case Metric.BEST_PACE: return "BEST";
             case Metric.RECENT_PACE: return "LAST 1K";
             case Metric.DISTANCE: return unit;

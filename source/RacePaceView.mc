@@ -12,6 +12,7 @@ class RacePaceView extends WatchUi.DataField {
 
     private var _reader as MetricReader;
     private var _slots as Array<Number> = [] as Array<Number>;
+    private var _colors as Array<Number> = [] as Array<Number>;
 
     private var _huge as FontType = Graphics.FONT_NUMBER_HOT;
     private var _big as FontType = Graphics.FONT_NUMBER_HOT;
@@ -62,6 +63,11 @@ class RacePaceView extends WatchUi.DataField {
             slots.add(Slots.get(i));
         }
         _slots = slots;
+        var colors = [] as Array<Number>;
+        for (var i = 0; i < Colors.COUNT; i++) {
+            colors.add(Colors.VALUES[Colors.get(i)]);
+        }
+        _colors = colors;
     }
 
     function onLayout(dc as Dc) as Void {
@@ -114,26 +120,38 @@ class RacePaceView extends WatchUi.DataField {
         dc.clear();
 
         text(dc, 0.50, 0.095, _clock, _reader.clockText());
-        drawMetric(dc, _slots[Slots.MAIN], 0.50, 0.314, 0.163, 0.47, [_huge, _big, _large, _medium] as Array<FontType>);
+        drawMetric(dc, _slots[Slots.MAIN], _colors[Slots.MAIN], 0.50, 0.314, 0.163, 0.47, [_huge, _big, _large, _medium] as Array<FontType>);
 
         drawHeartRate(dc);
         drawCadence(dc);
         drawProgress(dc);
 
-        drawMetric(dc, _slots[Slots.TOP_LEFT], 0.305, 0.545, 0.630, 0.33, [_large, _medium] as Array<FontType>);
-        drawMetric(dc, _slots[Slots.TOP_RIGHT], 0.670, 0.545, 0.630, 0.33, [_medium] as Array<FontType>);
-        drawMetric(dc, _slots[Slots.BOTTOM_LEFT], 0.330, 0.727, 0.802, 0.30, [_medium] as Array<FontType>);
-        drawMetric(dc, Metric.FINISH, 0.645, 0.727, 0.802, 0.33, [_medium] as Array<FontType>);
+        drawMetric(dc, _slots[Slots.TOP_LEFT], _colors[Slots.TOP_LEFT], 0.305, 0.545, 0.630, 0.33, [_large, _medium] as Array<FontType>);
+        drawMetric(dc, _slots[Slots.TOP_RIGHT], _colors[Slots.TOP_RIGHT], 0.670, 0.545, 0.630, 0.33, [_medium] as Array<FontType>);
+        drawMetric(dc, _slots[Slots.BOTTOM_LEFT], _colors[Slots.BOTTOM_LEFT], 0.330, 0.727, 0.802, 0.30, [_medium] as Array<FontType>);
+        drawMetric(dc, Metric.FINISH, _colors[Colors.FINISH], 0.645, 0.727, 0.802, 0.33, [_medium] as Array<FontType>);
 
-        var line = _slots[Slots.BOTTOM_LINE];
+        drawLine(dc, _slots[Slots.BOTTOM_LINE], _colors[Slots.BOTTOM_LINE]);
+    }
+
+    // The bottom line: a grey label, then the value, centred together.
+    private function drawLine(dc as Dc, id as Number, color as Number) as Void {
+        var name = _reader.lineLabel(id) + "  ";
+        var value = _reader.value(id);
+        var nameW = dc.getTextWidthInPixels(name, _label);
+        var x = (dc.getWidth() - nameW - dc.getTextWidthInPixels(value, _label)) / 2;
+        var y = dc.getHeight() * 0.890;
+        var left = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        text(dc, 0.500, 0.890, _label, _reader.lineText(line));
+        dc.drawText(x, y, _label, name, left);
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x + nameW, y, _label, value, left);
     }
 
     // Draws a metric's value in the first font that fits maxW, with its label. Positions are
     // fractions of the screen.
-    private function drawMetric(dc as Dc, id as Number, x as Float, valueY as Float, labelY as Float,
-            maxW as Float, fonts as Array<FontType>) as Void {
+    private function drawMetric(dc as Dc, id as Number, color as Number, x as Float, valueY as Float,
+            labelY as Float, maxW as Float, fonts as Array<FontType>) as Void {
         var s = _reader.value(id);
         var font = _clock;
         for (var i = 0; i < fonts.size(); i++) {
@@ -142,11 +160,9 @@ class RacePaceView extends WatchUi.DataField {
                 break;
             }
         }
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         text(dc, x, valueY, font, s);
-        if (labelY > valueY) {
-            dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        }
+        dc.setColor(labelY > valueY ? Graphics.COLOR_LT_GRAY : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         text(dc, x, labelY, _label, _reader.label(id));
     }
 

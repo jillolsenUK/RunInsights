@@ -3,6 +3,7 @@
     <string id="RaceTitle">Race distance</string>
     <string id="CustomTitle">Custom distance (km)</string>
     <string id="UpdateTitle">Estimate update</string>
+    <string id="ColorsTitle">Colors</string>
     <string id="Update1">Every second</string>
     <string id="Update5">Every 5 sec</string>
     <string id="Update10">Every 10 sec</string>

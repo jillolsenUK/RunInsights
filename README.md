@@ -6,7 +6,7 @@ beyond.
 
 | 5K | Marathon |
 |---|---|
-| ![Run Insights during a 5K, with a predicted finish of 25:33](preview-5k.png) | ![Run Insights during a marathon, with a predicted finish of 3:46:51](preview-marathon.png) |
+| ![Run Insights during a 5K, with a predicted finish of 25:33](screen-5k.png) | ![Run Insights during a marathon, with a predicted finish of 3:46:51](screen-marathon.png) |
 
 - [What you see](#what-you-see)
 - [Install](#install)
@@ -125,6 +125,14 @@ of these:
 A field shows dashes if your watch or sensors don't provide it. Garmin doesn't share some of its own
 measurements with apps, such as stamina and ground contact time, so those aren't available.
 
+### Colors
+
+Each number on the screen can have its own color: white, yellow, orange, red, pink, purple, blue, cyan,
+green or gray. They all start white. Choose **Colors**, then the place, then a color. The color belongs
+to the place on the screen, so it stays if you change the field shown there.
+
+Heart rate and cadence keep their zone colors.
+
 ### Laps
 
 Laps follow your watch. A new one starts when you press **LAP**, when Auto Lap triggers, or when a
@@ -193,6 +201,7 @@ simulator.
 | `source/Metric.mc` | The available fields, with their labels and values |
 | `source/RaceMenu.mc` | Settings menus on the watch |
 | `source/DistancePicker.mc` | Custom distance selector |
+| `source/Colors.mc` | Number colors and their menus |
 | `source/Races.mc`, `Slots.mc`, `Updates.mc` | Saved settings |
 | `resources/` | Text, settings and the default icon |
 | `resources-round-*/` | Fonts for each screen size |
