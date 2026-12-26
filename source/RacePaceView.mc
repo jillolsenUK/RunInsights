@@ -120,7 +120,7 @@ class RacePaceView extends WatchUi.DataField {
         dc.clear();
 
         text(dc, 0.50, 0.095, _clock, _reader.clockText());
-        drawMetric(dc, _slots[Slots.MAIN], _colors[Slots.MAIN], 0.50, 0.314, 0.163, 0.47, [_huge, _big, _large, _medium] as Array<FontType>);
+        drawMetric(dc, _slots[Slots.MAIN], _colors[Slots.MAIN], 0.50, 0.262, 0.408, 0.47, [_huge, _big, _large, _medium] as Array<FontType>);
 
         drawHeartRate(dc);
         drawCadence(dc);
@@ -162,7 +162,7 @@ class RacePaceView extends WatchUi.DataField {
         }
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         text(dc, x, valueY, font, s);
-        dc.setColor(labelY > valueY ? Graphics.COLOR_LT_GRAY : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
         text(dc, x, labelY, _label, _reader.label(id));
     }
 

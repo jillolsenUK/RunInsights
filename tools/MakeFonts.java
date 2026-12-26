@@ -18,7 +18,7 @@ import javax.imageio.ImageIO;
 public class MakeFonts {
     static final int[] SIZES = {218, 240, 260, 280, 360, 390, 416, 454, 466};
     static final String NUM = "0123456789:.-";
-    static final String TXT = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.- ";
+    static final String TXT = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.- ()";
     static final String NUMBERS = "BarlowCondensed-SemiBold.ttf";
     static final String LABELS = "BarlowSemiCondensed-SemiBold.ttf";
     static final int PAD = 2; // room for round glyphs that overshoot the cap height and baseline
@@ -77,6 +77,14 @@ public class MakeFonts {
             Shape glyph = AffineTransform.getTranslateInstance((Math.round(adv) - own) / 2, 0)
                 .createTransformedShape(font.createGlyphVector(FRC, "" + c).getOutline());
             Rectangle2D box = glyph.getBounds2D();
+            if (c == '(' || c == ')') {
+                // Brackets are taller than capitals, so shrink them to fit the cell.
+                AffineTransform fit = AffineTransform.getTranslateInstance(box.getCenterX(), -cap / 2.0);
+                fit.scale(1, (cap + PAD) / box.getHeight());
+                fit.translate(-box.getCenterX(), -box.getCenterY());
+                glyph = fit.createTransformedShape(glyph);
+                box = glyph.getBounds2D();
+            }
             int left = (int) Math.floor(box.getMinX());
             int w = Math.max((int) Math.ceil(box.getMaxX()) - left, 1);
             cells.add(new int[] {width, w, left, (int) Math.round(adv)});

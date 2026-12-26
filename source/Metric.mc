@@ -135,16 +135,16 @@ class MetricReader {
         return hour.format("%d") + ":" + now.min.format("%02d");
     }
 
-    // Only characters in the Label font: A-Z, 0-9, colon, full stop, hyphen, space.
+    // Only characters in the Label font: A-Z, 0-9, colon, full stop, hyphen, space, brackets.
     function label(id as Number) as String {
         var unit = _distUnitM == MILE ? "MI" : "KM";
         var speed = _distUnitM == MILE ? "MPH" : "KPH";
         switch (id) {
-            case Metric.PACE: return _paceUnitM == MILE ? "PACE MI" : "PACE KM";
+            case Metric.PACE: return _paceUnitM == MILE ? "PACE (MI)" : "PACE (KM)";
             case Metric.AVG_PACE: return "AVG PACE";
             case Metric.BEST_PACE: return "BEST";
             case Metric.RECENT_PACE: return "LAST 1K";
-            case Metric.DISTANCE: return unit;
+            case Metric.DISTANCE: return "DIST (" + unit + ")";
             case Metric.DISTANCE_LEFT: return unit + " LEFT";
             case Metric.TIMER: return "TIME";
             case Metric.ELAPSED: return "ELAPSED";
