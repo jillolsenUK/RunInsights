@@ -119,17 +119,17 @@ class RacePaceView extends WatchUi.DataField {
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
         dc.clear();
 
-        text(dc, 0.50, 0.095, _clock, _reader.clockText());
-        drawMetric(dc, _slots[Slots.MAIN], _colors[Slots.MAIN], 0.50, 0.262, 0.408, 0.47, [_huge, _big, _large, _medium] as Array<FontType>);
+        text(dc, 0.50, 0.077, _clock, _reader.clockText());
+        drawMetric(dc, _slots[Slots.MAIN], _colors[Slots.MAIN], 0.50, 0.480, 0.595, 0.465, [_huge, _big, _large, _medium] as Array<FontType>);
 
         drawHeartRate(dc);
         drawCadence(dc);
         drawProgress(dc);
 
-        drawMetric(dc, _slots[Slots.TOP_LEFT], _colors[Slots.TOP_LEFT], 0.305, 0.545, 0.630, 0.33, [_large, _medium] as Array<FontType>);
-        drawMetric(dc, _slots[Slots.TOP_RIGHT], _colors[Slots.TOP_RIGHT], 0.670, 0.545, 0.630, 0.33, [_medium] as Array<FontType>);
-        drawMetric(dc, _slots[Slots.BOTTOM_LEFT], _colors[Slots.BOTTOM_LEFT], 0.330, 0.727, 0.802, 0.30, [_medium] as Array<FontType>);
-        drawMetric(dc, Metric.FINISH, _colors[Colors.FINISH], 0.645, 0.727, 0.802, 0.33, [_medium] as Array<FontType>);
+        drawMetric(dc, _slots[Slots.TOP_LEFT], _colors[Slots.TOP_LEFT], 0.316, 0.220, 0.291, 0.238, [_medium] as Array<FontType>);
+        drawMetric(dc, _slots[Slots.TOP_RIGHT], _colors[Slots.TOP_RIGHT], 0.628, 0.220, 0.291, 0.345, [_medium] as Array<FontType>);
+        drawMetric(dc, _slots[Slots.BOTTOM_LEFT], _colors[Slots.BOTTOM_LEFT], 0.330, 0.700, 0.774, 0.30, [_medium] as Array<FontType>);
+        drawMetric(dc, Metric.FINISH, _colors[Colors.FINISH], 0.645, 0.700, 0.774, 0.33, [_medium] as Array<FontType>);
 
         drawLine(dc, _slots[Slots.BOTTOM_LINE], _colors[Slots.BOTTOM_LINE]);
     }
@@ -140,7 +140,7 @@ class RacePaceView extends WatchUi.DataField {
         var value = _reader.value(id);
         var nameW = dc.getTextWidthInPixels(name, _label);
         var x = (dc.getWidth() - nameW - dc.getTextWidthInPixels(value, _label)) / 2;
-        var y = dc.getHeight() * 0.890;
+        var y = dc.getHeight() * 0.870;
         var left = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x, y, _label, name, left);
@@ -163,7 +163,7 @@ class RacePaceView extends WatchUi.DataField {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         text(dc, x, valueY, font, s);
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        text(dc, x, labelY, _label, _reader.label(id));
+        text(dc, x, labelY, _label, x == 0.50 ? _reader.mainLabel(id) : _reader.label(id)); // centred: the main number
     }
 
     private function text(dc as Dc, x as Float, y as Float, font as FontType, s as String) as Void {
@@ -173,7 +173,7 @@ class RacePaceView extends WatchUi.DataField {
     private function drawProgress(dc as Dc) as Void {
         var w = dc.getWidth();
         var x = w * 0.25;
-        var y = dc.getHeight() * 0.453;
+        var y = dc.getHeight() * 0.333;
         var len = w * 0.50;
         var h = w * 0.018;
         dc.setColor(_unlit, Graphics.COLOR_TRANSPARENT);
@@ -203,8 +203,8 @@ class RacePaceView extends WatchUi.DataField {
         }
 
         dc.setColor(zone >= 0 ? _hrBright[zone] : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        text(dc, 0.178, 0.350, _medium, hr != null ? hr.format("%d") : "--");
-        text(dc, 0.178, 0.425, _label, zone >= 0 ? "Z" + (zone + 1).format("%d") : "HR");
+        text(dc, 0.160, 0.462, _medium, hr != null ? hr.format("%d") : "--");
+        text(dc, 0.160, 0.537, _label, zone >= 0 ? "Z" + (zone + 1).format("%d") : "HR");
     }
 
     private function drawCadence(dc as Dc) as Void {
@@ -223,8 +223,8 @@ class RacePaceView extends WatchUi.DataField {
         }
 
         dc.setColor(zone >= 0 ? _cadBright[zone] : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        text(dc, 0.822, 0.350, _medium, pos != null ? (cadence as Number).format("%d") : "--");
-        text(dc, 0.822, 0.425, _label, "SPM");
+        text(dc, 0.840, 0.462, _medium, pos != null ? (cadence as Number).format("%d") : "--");
+        text(dc, 0.840, 0.537, _label, "SPM");
     }
 
     // Gauges run bottom to top, 24 degrees per segment, 120 degrees in all.

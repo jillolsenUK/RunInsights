@@ -18,22 +18,23 @@ import javax.imageio.ImageIO;
 public class MakeFonts {
     static final int[] SIZES = {218, 240, 260, 280, 360, 390, 416, 454, 466};
     static final String NUM = "0123456789:.-";
-    static final String TXT = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.- ()";
+    static final String TXT = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.- ()/";
     static final String NUMBERS = "BarlowCondensed-SemiBold.ttf";
     static final String LABELS = "BarlowSemiCondensed-SemiBold.ttf";
     static final int PAD = 2; // room for round glyphs that overshoot the cap height and baseline
     static final FontRenderContext FRC = new FontRenderContext(null, true, true);
 
-    // Cap height is a fraction of the screen.
-    record Spec(String id, String ttf, double cap, String chars) {}
+    // Cap height is a fraction of the screen. Stretch below 1 narrows the glyphs: Huge has to fit
+    // 10:00 between heart rate and cadence at the same size as faster paces.
+    record Spec(String id, String ttf, double cap, double stretch, String chars) {}
 
     static final Spec[] FONTS = {
-        new Spec("Huge", NUMBERS, 0.195, NUM),
-        new Spec("Big", NUMBERS, 0.155, NUM),
-        new Spec("Large", NUMBERS, 0.100, NUM),
-        new Spec("Medium", NUMBERS, 0.077, NUM),
-        new Spec("Clock", LABELS, 0.053, NUM),
-        new Spec("Label", LABELS, 0.040, TXT),
+        new Spec("Huge", NUMBERS, 0.160, 0.92, NUM),
+        new Spec("Big", NUMBERS, 0.115, 1, NUM),
+        new Spec("Large", NUMBERS, 0.100, 1, NUM),
+        new Spec("Medium", NUMBERS, 0.077, 1, NUM),
+        new Spec("Clock", LABELS, 0.053, 1, NUM),
+        new Spec("Label", LABELS, 0.040, 1, TXT),
     };
 
     public static void main(String[] args) throws Exception {
@@ -61,7 +62,8 @@ public class MakeFonts {
     static void build(Path out, Spec s, int cap) throws Exception {
         Font big = load(s.ttf).deriveFont(1000f);
         double capAt1000 = big.createGlyphVector(FRC, "H").getVisualBounds().getHeight();
-        Font font = big.deriveFont((float) (cap * 1000 / capAt1000));
+        Font font = big.deriveFont((float) (cap * 1000 / capAt1000))
+            .deriveFont(AffineTransform.getScaleInstance(s.stretch, 1));
         double digit = 0;
         for (char c = '0'; c <= '9'; c++) {
             digit = Math.max(digit, advance(font, c));
@@ -77,8 +79,8 @@ public class MakeFonts {
             Shape glyph = AffineTransform.getTranslateInstance((Math.round(adv) - own) / 2, 0)
                 .createTransformedShape(font.createGlyphVector(FRC, "" + c).getOutline());
             Rectangle2D box = glyph.getBounds2D();
-            if (c == '(' || c == ')') {
-                // Brackets are taller than capitals, so shrink them to fit the cell.
+            if (c == '(' || c == ')' || c == '/') {
+                // Brackets and slashes are taller than capitals, so shrink them to fit the cell.
                 AffineTransform fit = AffineTransform.getTranslateInstance(box.getCenterX(), -cap / 2.0);
                 fit.scale(1, (cap + PAD) / box.getHeight());
                 fit.translate(-box.getCenterX(), -box.getCenterY());

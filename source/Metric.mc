@@ -118,7 +118,12 @@ class MetricReader {
         if (model.onCourse) {
             return model.finishMs != null ? "DONE" : "EST COURSE";
         }
-        return (model.finishMs != null ? "DONE " : "EST ") + Races.SHORT[race];
+        return (model.finishMs != null ? "DONE " : "EST ") + Races.shortName(race);
+    }
+
+    // The main number has room for the full pace unit.
+    function mainLabel(id as Number) as String {
+        return id == Metric.PACE ? (_paceUnitM == MILE ? "PACE (MIN/MI)" : "PACE (MIN/KM)") : label(id);
     }
 
     // Label and value on one line. The finish label is shortened: the full one does not fit.
@@ -135,7 +140,7 @@ class MetricReader {
         return hour.format("%d") + ":" + now.min.format("%02d");
     }
 
-    // Only characters in the Label font: A-Z, 0-9, colon, full stop, hyphen, space, brackets.
+    // Only characters in the Label font: A-Z, 0-9, colon, full stop, hyphen, space, brackets, slash.
     function label(id as Number) as String {
         var unit = _distUnitM == MILE ? "MI" : "KM";
         var speed = _distUnitM == MILE ? "MPH" : "KPH";

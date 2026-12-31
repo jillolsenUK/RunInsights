@@ -7,7 +7,7 @@ module Races {
     const CUSTOM = 7;
     const MIN_KM = 0.4;
     const METERS = [5000.0, 10000.0, 15000.0, 16093.44, 21097.5, 42195.0, 50000.0] as Array<Float>;
-    const SHORT = ["5K", "10K", "15K", "10MI", "HALF", "FULL", "50K", "GOAL"] as Array<String>;
+    const SHORT = ["5K", "10K", "15K", "10MI", "HALF", "FULL", "50K"] as Array<String>;
     const TITLES = [
         Rez.Strings.Race0, Rez.Strings.Race1, Rez.Strings.Race2, Rez.Strings.Race3,
         Rez.Strings.Race4, Rez.Strings.Race5, Rez.Strings.Race6, Rez.Strings.Race7
@@ -41,6 +41,22 @@ module Races {
     function customText() as String {
         var km = customKm();
         return km > 0 ? km.format("%.2f") + " km" : "Not set";
+    }
+
+    // For the finish label, such as 5K, HALF or 8.54K.
+    function shortName(index as Number) as String {
+        if (index != CUSTOM) {
+            return SHORT[index];
+        }
+        // Drop zeros at the end: 100K, 8.5K.
+        var s = customKm().format("%.2f");
+        while (s.substring(s.length() - 1, s.length()).equals("0")) {
+            s = s.substring(0, s.length() - 1) as String;
+        }
+        if (s.substring(s.length() - 1, s.length()).equals(".")) {
+            s = s.substring(0, s.length() - 1) as String;
+        }
+        return s + "K";
     }
 
     // For menus: the race's name, or the distance if it is the custom one.

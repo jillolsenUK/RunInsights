@@ -6,7 +6,7 @@ beyond.
 
 | 5K | Marathon |
 |---|---|
-| ![Run Insights during a 5K, with a predicted finish of 25:33](screen-5k.png?v=2) | ![Run Insights during a marathon, with a predicted finish of 3:46:51](screen-marathon.png?v=2) |
+| ![Run Insights during a 5K, with a predicted finish of 25:33](screen-5k.png?v=3) | ![Run Insights during a marathon, with a predicted finish of 3:46:51](screen-marathon.png?v=3) |
 
 - [What you see](#what-you-see)
 - [Install](#install)
@@ -26,7 +26,7 @@ beyond.
 | Main number | Current pace | Yes |
 | Left arc | Heart rate and zone | No |
 | Right arc | Cadence (steps per minute) | No |
-| Bar under the main number | Progress through the race | No |
+| Bar above the main number | Progress through the race | No |
 | Top left | Distance | Yes |
 | Top right | Timer | Yes |
 | Bottom left | Average pace | Yes |
@@ -100,6 +100,9 @@ half marathon.
 | **BACK** | Returns to the previous digit, and leaves without saving on the first one |
 
 For example, `008.54` is 8.54 km. Saving `000.00` clears your custom distance.
+
+The label under the predicted finish shows your race: `EST 5K`, `EST HALF`, `EST FULL`, or a custom
+distance such as `EST 8.54K`.
 
 ### Estimate update
 
