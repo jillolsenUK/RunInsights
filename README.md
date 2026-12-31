@@ -176,8 +176,9 @@ This hasn't been confirmed on a real course yet.
 Many tactix, quatix and D2 models work too, because they share a build with one of these.
 [manifest.xml](manifest.xml) has the full list.
 
-It's developed and tested for the **Fenix 8 51mm AMOLED**. The current version hasn't been tested on
-the other models, so please open an issue if something looks wrong on yours.
+It's developed for the **Fenix 8 51mm AMOLED** and used on a real one. It has also been tested for the
+**Fenix 8 43mm**, but only in Garmin's simulator. The current version hasn't been tested on the other
+models, so please open an issue if something looks wrong on yours.
 
 ## Troubleshooting
 
