@@ -173,7 +173,7 @@ class RacePaceView extends WatchUi.DataField {
     private function drawProgress(dc as Dc) as Void {
         var w = dc.getWidth();
         var x = w * 0.25;
-        var y = dc.getHeight() * 0.333;
+        var y = dc.getHeight() * 0.346;
         var len = w * 0.50;
         var h = w * 0.018;
         dc.setColor(_unlit, Graphics.COLOR_TRANSPARENT);
