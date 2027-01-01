@@ -7,6 +7,8 @@ import Toybox.WatchUi;
 
 class RacePaceView extends WatchUi.DataField {
     private const CENTER = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
+    // Blank rows in each font's height, from tools/MakeFonts.java.
+    private const FONT_PAD = 4;
     // Cadence gauge: ends of the scale and Garmin's zone limits in between.
     private const CADENCE = [133, 153, 164, 174, 184, 204] as Array<Number>;
 
@@ -119,28 +121,27 @@ class RacePaceView extends WatchUi.DataField {
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
         dc.clear();
 
-        text(dc, 0.50, 0.077, _clock, _reader.clockText());
-        drawMetric(dc, _slots[Slots.MAIN], _colors[Slots.MAIN], 0.50, 0.480, 0.595, 0.465, [_huge, _big, _large, _medium] as Array<FontType>);
+        text(dc, 0.50, 0.072, _clock, _reader.clockText());
+        drawMain(dc);
 
         drawHeartRate(dc);
         drawCadence(dc);
         drawProgress(dc);
 
-        drawMetric(dc, _slots[Slots.TOP_LEFT], _colors[Slots.TOP_LEFT], 0.316, 0.220, 0.291, 0.238, [_medium] as Array<FontType>);
-        drawMetric(dc, _slots[Slots.TOP_RIGHT], _colors[Slots.TOP_RIGHT], 0.628, 0.220, 0.291, 0.345, [_medium] as Array<FontType>);
-        drawMetric(dc, _slots[Slots.BOTTOM_LEFT], _colors[Slots.BOTTOM_LEFT], 0.330, 0.700, 0.774, 0.30, [_medium] as Array<FontType>);
-        drawMetric(dc, Metric.FINISH, _colors[Colors.FINISH], 0.645, 0.700, 0.774, 0.33, [_medium] as Array<FontType>);
+        drawPair(dc, 0.217, 0.300, _slots[Slots.TOP_LEFT], _colors[Slots.TOP_LEFT],
+            _slots[Slots.TOP_RIGHT], _colors[Slots.TOP_RIGHT]);
+        drawPair(dc, 0.712, 0.793, _slots[Slots.BOTTOM_LEFT], _colors[Slots.BOTTOM_LEFT],
+            Metric.FINISH, _colors[Colors.FINISH]);
 
         drawLine(dc, _slots[Slots.BOTTOM_LINE], _colors[Slots.BOTTOM_LINE]);
     }
-
     // The bottom line: a grey label, then the value, centred together.
     private function drawLine(dc as Dc, id as Number, color as Number) as Void {
         var name = _reader.lineLabel(id) + "  ";
         var value = _reader.value(id);
         var nameW = dc.getTextWidthInPixels(name, _label);
         var x = (dc.getWidth() - nameW - dc.getTextWidthInPixels(value, _label)) / 2;
-        var y = dc.getHeight() * 0.870;
+        var y = dc.getHeight() * 0.878;
         var left = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x, y, _label, name, left);
@@ -148,24 +149,70 @@ class RacePaceView extends WatchUi.DataField {
         dc.drawText(x + nameW, y, _label, value, left);
     }
 
-    // Draws a metric's value in the first font that fits maxW, with its label. Positions are
-    // fractions of the screen.
-    private function drawMetric(dc as Dc, id as Number, color as Number, x as Float, valueY as Float,
-            labelY as Float, maxW as Float, fonts as Array<FontType>) as Void {
+    // The big number in the middle, in the first font that fits between heart rate and cadence.
+    private function drawMain(dc as Dc) as Void {
+        var id = _slots[Slots.MAIN];
         var s = _reader.value(id);
+        var fonts = [_huge, _big, _large, _medium] as Array<FontType>;
         var font = _clock;
         for (var i = 0; i < fonts.size(); i++) {
-            if (dc.getTextWidthInPixels(s, fonts[i]) <= dc.getWidth() * maxW) {
+            if (dc.getTextWidthInPixels(s, fonts[i]) <= dc.getWidth() * 0.465) {
                 font = fonts[i];
                 break;
             }
         }
+        drawValue(dc, 0.50, 0.490, 0.604, font, s, _colors[Slots.MAIN], _reader.mainLabel(id));
+    }
+
+    // Two metrics side by side, in the largest font that fits both between the gauges.
+    private function drawPair(dc as Dc, valueY as Float, labelY as Float, leftId as Number, leftColor as Number,
+            rightId as Number, rightColor as Number) as Void {
+        var w = dc.getWidth().toFloat();
+        var left = _reader.value(leftId);
+        var right = _reader.value(rightId);
+        var fonts = [_large, _medium, _clock] as Array<FontType>;
+        var font = _clock;
+        var leftW = 0.0;
+        var rightW = 0.0;
+        var room = 0.0;
+        for (var i = 0; i < fonts.size(); i++) {
+            font = fonts[i];
+            leftW = cellWidth(dc, left, font);
+            rightW = cellWidth(dc, right, font);
+            // The screen is round: measure at the edge of the text furthest from the middle.
+            var dy = (valueY - 0.5).abs() + (dc.getFontHeight(font) - FONT_PAD) / w / 2;
+            var labelDy = (labelY - 0.5).abs() + (dc.getFontHeight(_label) - FONT_PAD) / w / 2;
+            if (labelDy > dy) {
+                dy = labelDy;
+            }
+            room = 2 * Math.sqrt(0.442 * 0.442 - dy * dy);
+            if (leftW + rightW + 0.025 <= room) {
+                break;
+            }
+        }
+        var gap = room - leftW - rightW;
+        if (gap > 0.05) {
+            gap = 0.05;
+        }
+        var x = 0.5 - (leftW + gap + rightW) / 2;
+        drawValue(dc, x + leftW / 2, valueY, labelY, font, left, leftColor, _reader.label(leftId));
+        drawValue(dc, x + leftW + gap + rightW / 2, valueY, labelY, font, right, rightColor, _reader.label(rightId));
+    }
+
+    // Width as a fraction of the screen, with a minimum so short values leave room for their label.
+    private function cellWidth(dc as Dc, s as String, font as FontType) as Float {
+        var width = dc.getTextWidthInPixels(s, font) / dc.getWidth().toFloat();
+        return width < 0.24 ? 0.24 : width;
+    }
+
+    // A value with its grey label below. Positions are fractions of the screen.
+    private function drawValue(dc as Dc, x as Float, valueY as Float, labelY as Float, font as FontType,
+            s as String, color as Number, label as String) as Void {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         text(dc, x, valueY, font, s);
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        text(dc, x, labelY, _label, x == 0.50 ? _reader.mainLabel(id) : _reader.label(id)); // centred: the main number
+        text(dc, x, labelY, _label, label);
     }
-
     private function text(dc as Dc, x as Float, y as Float, font as FontType, s as String) as Void {
         dc.drawText(dc.getWidth() * x, dc.getHeight() * y, font, s, CENTER);
     }
@@ -173,7 +220,7 @@ class RacePaceView extends WatchUi.DataField {
     private function drawProgress(dc as Dc) as Void {
         var w = dc.getWidth();
         var x = w * 0.25;
-        var y = dc.getHeight() * 0.346;
+        var y = dc.getHeight() * 0.355;
         var len = w * 0.50;
         var h = w * 0.018;
         dc.setColor(_unlit, Graphics.COLOR_TRANSPARENT);
@@ -203,8 +250,8 @@ class RacePaceView extends WatchUi.DataField {
         }
 
         dc.setColor(zone >= 0 ? _hrBright[zone] : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        text(dc, 0.160, 0.462, _medium, hr != null ? hr.format("%d") : "--");
-        text(dc, 0.160, 0.537, _label, zone >= 0 ? "Z" + (zone + 1).format("%d") : "HR");
+        text(dc, 0.160, 0.472, _medium, hr != null ? hr.format("%d") : "--");
+        text(dc, 0.160, 0.547, _label, zone >= 0 ? "Z" + (zone + 1).format("%d") : "HR");
     }
 
     private function drawCadence(dc as Dc) as Void {
@@ -223,8 +270,8 @@ class RacePaceView extends WatchUi.DataField {
         }
 
         dc.setColor(zone >= 0 ? _cadBright[zone] : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        text(dc, 0.840, 0.462, _medium, pos != null ? (cadence as Number).format("%d") : "--");
-        text(dc, 0.840, 0.537, _label, "SPM");
+        text(dc, 0.840, 0.472, _medium, pos != null ? (cadence as Number).format("%d") : "--");
+        text(dc, 0.840, 0.547, _label, "SPM");
     }
 
     // Gauges run bottom to top, 24 degrees per segment, 120 degrees in all.

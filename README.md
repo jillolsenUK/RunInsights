@@ -6,7 +6,7 @@ beyond.
 
 | 5K | Marathon |
 |---|---|
-| ![Run Insights during a 5K, with a predicted finish of 25:33](screen-5k.png?v=4) | ![Run Insights during a marathon, with a predicted finish of 3:46:51](screen-marathon.png?v=4) |
+| ![Run Insights during a 5K, with a predicted finish of 25:33](screen-5k.png?v=5) | ![Run Insights during a marathon, with a predicted finish of 3:46:51](screen-marathon.png?v=5) |
 
 - [What you see](#what-you-see)
 - [Install](#install)
@@ -180,7 +180,7 @@ Many tactix, quatix and D2 models work too, because they share a build with one 
 [manifest.xml](manifest.xml) has the full list.
 
 It's developed for the **Fenix 8 51mm AMOLED** and used on a real one. It has also been tested for the
-**Fenix 8 43mm**, but only in Garmin's simulator. The current version hasn't been tested on the other
+**Fenix 8 43mm** and **Forerunner 965**, but only in Garmin's simulator. The current version hasn't been tested on the other
 models, so please open an issue if something looks wrong on yours.
 
 ## Troubleshooting

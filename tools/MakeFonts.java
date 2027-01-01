@@ -25,14 +25,15 @@ public class MakeFonts {
     static final FontRenderContext FRC = new FontRenderContext(null, true, true);
 
     // Cap height is a fraction of the screen. Stretch below 1 narrows the glyphs: Huge has to fit
-    // 10:00 between heart rate and cadence at the same size as faster paces.
+    // 10:00 between heart rate and cadence at the same size as faster paces, and Large and Medium
+    // have to fit two numbers side by side.
     record Spec(String id, String ttf, double cap, double stretch, String chars) {}
 
     static final Spec[] FONTS = {
         new Spec("Huge", NUMBERS, 0.160, 0.92, NUM),
         new Spec("Big", NUMBERS, 0.115, 1, NUM),
-        new Spec("Large", NUMBERS, 0.100, 1, NUM),
-        new Spec("Medium", NUMBERS, 0.077, 1, NUM),
+        new Spec("Large", NUMBERS, 0.100, 0.90, NUM),
+        new Spec("Medium", NUMBERS, 0.082, 0.92, NUM),
         new Spec("Clock", LABELS, 0.053, 1, NUM),
         new Spec("Label", LABELS, 0.040, 1, TXT),
     };
